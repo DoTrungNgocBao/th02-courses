@@ -1,11 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import React from 'react';
+
+import {
+  View,
+  StyleSheet,
+  Platform,
+  StatusBar,
+} from 'react-native';
+
+import CourseListScreen from './src/screens/CourseListScreen';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor="#172554"
+      />
+
+      <CourseListScreen />
     </View>
   );
 }
@@ -13,8 +26,15 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#172554',
+    paddingTop:
+      Platform.OS === 'android'
+        ? StatusBar.currentHeight || 0
+        : Platform.OS === 'ios'
+          ? 54
+          : 0,
+
+    paddingBottom:
+      Platform.OS === 'ios' ? 24 : 0,
   },
 });
